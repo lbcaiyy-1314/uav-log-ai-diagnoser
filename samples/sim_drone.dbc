@@ -1,0 +1,68 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_:
+
+BU_: FC GNSS ESC PDB
+
+BO_ 257 FC_HEARTBEAT: 8 FC
+ SG_ mode : 0|8@1+ (1,0) [0|255] "" ESC
+ SG_ armed : 8|8@1+ (1,0) [0|1] "" ESC
+ SG_ uptime_s : 16|16@1+ (1,0) [0|65535] "s" ESC
+
+BO_ 513 GNSS_STATUS: 8 FC
+ SG_ fix_type : 0|8@1+ (1,0) [0|255] "" ESC
+ SG_ satellites : 8|8@1+ (1,0) [0|255] "" ESC
+ SG_ hdop_x10 : 16|8@1+ (1,0) [0|255] "" ESC
+
+BO_ 769 ESC_TELEMETRY: 8 ESC
+ SG_ esc_id : 0|8@1+ (1,0) [0|255] "" FC
+ SG_ temp_c : 8|8@1+ (1,0) [0|255] "degC" FC
+ SG_ rpm : 16|16@1+ (1,0) [0|65535] "rpm" FC
+ SG_ current_a : 32|8@1+ (0.1,0) [0|25.5] "A" FC
+ SG_ voltage_v : 40|8@1+ (0.1,0) [0|25.5] "V" FC
+ SG_ fault_flags : 48|8@1+ (1,0) [0|255] "" FC
+
+BO_ 770 POWER_BUS: 8 PDB
+ SG_ voltage_mv : 0|16@1+ (1,0) [0|65535] "mV" FC
+ SG_ current_ma : 16|16@1+ (1,0) [0|65535] "mA" FC
+ SG_ flags : 32|8@1+ (1,0) [0|255] "" FC
+
+VAL_ 257 mode 0 "BOOT" 1 "STANDBY" 2 "POSCTL" 3 "AUTO_MISSION" 4 "LAND" 5 "FAILSAFE" ;
+VAL_ 513 fix_type 0 "NO_FIX" 1 "2D_FIX" 2 "3D_FIX" 3 "DGPS" 4 "RTK_FIXED" ;
+VAL_ 769 esc_id 0 "ESC0" 1 "ESC1" 2 "ESC2" 3 "ESC3" ;
+
+CM_ "SIM-DRONE X1 是完全虚构的演示协议，不对应任何真实厂商或机型。";
+CM_ BO_ 257 "FC_HEARTBEAT: mode(byte0), armed(byte1), uptime_s(uint16 LE)";
+CM_ BO_ 513 "GNSS_STATUS: fix_type(byte0), satellites(byte1), hdop_x10(byte2)";
+CM_ BO_ 769 "ESC_TELEMETRY: esc_id(byte0), temp_c(byte1), rpm(uint16 LE), current_a_x10(byte4), voltage_v_x10(byte5), fault_flags(byte6)";
+CM_ BO_ 770 "POWER_BUS: voltage_mv(uint16 LE), current_ma(uint16 LE), flags(byte4)";
